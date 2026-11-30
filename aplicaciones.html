@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aplicaciones reales del Dibujo Técnico: Arquitectura y BIM, Ingeniería Mecánica, Ingeniería Civil y Topografía, Electrónica y Diseño de Producto.">
+  <meta name="description" content="Aplicaciones reales del Dibujo Técnico bajo normas ISO 128, DIN 199 y UNE-EN ISO 5457: Arquitectura y BIM, Ingeniería Mecánica, Ingeniería Civil, Electrónica y Diseño de Producto.">
+  <meta name="keywords" content="aplicaciones dibujo técnico, ISO 128, DIN 199, UNE-EN ISO 5457, arquitectura BIM, ingeniería mecánica, topografía, PCB, diseño de producto, TRAZO.DT">
   <title>Aplicaciones Industriales // TRAZO.DT</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +28,7 @@
         </span>
         <span class="brand__text">
           <span class="brand__name">TRAZO<span class="brand__dot">.</span>DT</span>
-          <span class="brand__meta font-mono">ISO 128 // PORTAL TÉCNICO</span>
+          <h3 class="brand__meta font-mono">ISO 128 // PORTAL TÉCNICO</h3>
         </span>
       </a>
 
@@ -41,7 +42,10 @@
       </nav>
 
       <div class="navbar__actions">
-        <span class="coord-readout font-mono" id="coordReadout" aria-hidden="true">X: 000 &nbsp;Y: 000</span>
+        <div class="coord-panel" role="status" aria-live="polite" aria-atomic="true" aria-label="Coordenadas del cursor en el plano">
+          <span class="coord-panel__dot" aria-hidden="true"></span>
+          <span class="coord-readout font-mono" id="coordReadout">X: 000 &nbsp;Y: 000</span>
+        </div>
         <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
           <span class="hamburger__line"></span>
           <span class="hamburger__line"></span>
