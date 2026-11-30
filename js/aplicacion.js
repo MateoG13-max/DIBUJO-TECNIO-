@@ -524,8 +524,12 @@
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
 
+  let lastCoordUpdate = 0;
   window.addEventListener('mousemove', (e) => {
     if (!coordReadout) return;
+    const now = Date.now();
+    if (now - lastCoordUpdate < 160) return;
+    lastCoordUpdate = now;
     const x = String(Math.round(e.clientX)).padStart(3, '0');
     const y = String(Math.round(e.clientY)).padStart(3, '0');
     coordReadout.textContent = `X: ${x}  Y: ${y}`;
@@ -558,6 +562,17 @@
   const toggleConstructionBtn = document.getElementById('toggleConstructionBtn');
   const toggleDimensionsBtn = document.getElementById('toggleDimensionsBtn');
   const replayDrawBtn = document.getElementById('replayDrawBtn');
+  const boardCollapseBtn = document.getElementById('boardCollapseBtn');
+  const draftingBoardBody = document.getElementById('draftingBoardBody');
+
+  if (boardCollapseBtn && draftingBoardBody) {
+    boardCollapseBtn.addEventListener('click', () => {
+      const isExpanded = boardCollapseBtn.getAttribute('aria-expanded') === 'true';
+      boardCollapseBtn.setAttribute('aria-expanded', String(!isExpanded));
+      draftingBoardBody.hidden = isExpanded;
+      boardCollapseBtn.textContent = isExpanded ? 'Mostrar tablero' : 'Ocultar tablero';
+    });
+  }
 
   function playHeroDrawing() {
     if (!heroSvg) return;
